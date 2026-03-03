@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚽ Métodos Numéricos — Errores en Predicción de Goles</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-badge">⚽ Métodos Numéricos · Análisis de Errores</div>
+    <h1>Predicción<br>de Goles</h1>
+    <p class="hero-sub">
+      Aplicación de errores absoluto, relativo, porcentual y error deseado
+      sobre un modelo polinomial de rendimiento deportivo.
+    </p>
+    <div class="hero-formula">G(n) = (3n² + 5n) / (n + 2)</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       STATS
+       ══════════════════════════════════════════ -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num azul">15</div>
+      <div class="stat-label">Temporadas analizadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num verde" id="stat-cumplen">—</div>
+      <div class="stat-label">Cumplen ε_d ≤ 5%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num rojo" id="stat-nocumplen">—</div>
+      <div class="stat-label">No cumplen</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num naranja">5%</div>
+      <div class="stat-label">Error deseado ε_d</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 01 — TEORÍA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">¿Qué son los errores en Métodos Numéricos?</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="teoria-grid">
+
+      <div class="teoria-card full" data-icon="📐">
+        <h3>Concepto General</h3>
+        <p>
+          En métodos numéricos, el <strong style="color:#E8EEFF">ERROR</strong> es la diferencia
+          entre el valor <em>real</em> medido o experimentado y el valor <em>aproximado</em>
+          obtenido mediante un modelo matemático. Todo modelo simplifica la realidad, por lo que
+          siempre existirá algún grado de error. El objetivo no es eliminar el error, sino
+          <strong style="color:#E8EEFF">cuantificarlo y mantenerlo dentro de un rango aceptable</strong>
+          denominado Error Deseado (ε_d).
+        </p>
+        <br>
+        <p>
+          En este ejercicio, el modelo <strong style="color:#3B9EFF">G(n)</strong> predice la
+          cantidad de goles anotados por un delantero en la temporada <em>n</em>, y se compara
+          con los datos experimentales reales registrados durante 15 temporadas consecutivas.
+        </p>
+      </div>
+
+      <div class="teoria-card" data-icon="🎯">
+        <h3>Error Absoluto — E_a</h3>
+        <div class="formula-box">E_a = |G_r − G_ap|</div>
+        <p>
+          Diferencia en valor absoluto entre los goles reales anotados (<strong style="color:#E8EEFF">G_r</strong>)
+          y los predichos por el modelo (<strong style="color:#E8EEFF">G_ap</strong>). Siempre positivo.
+          Indica cuántos <em>goles</em> se aleja la predicción de la realidad.
+          Ejemplo: E_a = 0.33 significa que el modelo falla por solo un tercio de gol.
+        </p>
+      </div>
+
+      <div class="teoria-card" data-icon="📊">
+        <h3>Error Relativo — E_r</h3>
+        <div class="formula-box">E_r = E_a / |G_r|</div>
+        <p>
+          Normaliza el error respecto al valor real. Permite comparar la precisión entre
+          temporadas con diferente cantidad de goles anotados. Es adimensional.
+          Un E_r = 0.05 significa que el modelo se desvía un 5% del valor real,
+          independientemente de si el jugador marcó 3 o 30 goles.
+        </p>
+      </div>
+
+      <div class="teoria-card" data-icon="💯">
+        <h3>Error Relativo Porcentual — E_r%</h3>
+        <div class="formula-box">E_r% = E_r × 100</div>
+        <p>
+          Convierte el error relativo a porcentaje, facilitando su interpretación.
+          Es el <strong style="color:#E8EEFF">criterio de decisión principal</strong>:
+          si E_r% ≤ ε_d, el modelo se acepta como preciso para esa temporada.
+          Ejemplo: E_r% = 3.27% indica que la predicción se desvía un 3.27% del valor real.
+        </p>
+      </div>
+
+      <div class="teoria-card" data-icon="✅">
+        <h3>Error Deseado — ε_d</h3>
+        <div class="formula-box">ε_d = 5%  →  ¿E_r% ≤ ε_d?</div>
+        <p>
+          Umbral máximo de error aceptable, fijado en <strong style="color:#00C16A">5%</strong>
+          para este ejercicio. Si E_r% supera este valor, el modelo no es confiable para esa
+          temporada y requiere ajuste. El analista define este valor según la tolerancia del
+          problema. En análisis deportivo, un 5% es una tolerancia estándar y rigurosa.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 02 — LEYENDA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Descripción de columnas</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="leyenda-grid">
+      <div class="ley-item v1">
+        <div class="ley-icon">🔢</div>
+        <div>
+          <div class="ley-name">Temporada (n)</div>
+          <div class="ley-formula">n = 1, 2, 3, ..., 15</div>
+          <div class="ley-desc">Variable independiente. Número de temporada deportiva analizada. Es la entrada del modelo matemático G(n).</div>
+        </div>
+      </div>
+      <div class="ley-item v1">
+        <div class="ley-icon">📐</div>
+        <div>
+          <div class="ley-name">G_ap — Goles según el Modelo</div>
+          <div class="ley-formula">G(n) = (3n² + 5n) / (n + 2)</div>
+          <div class="ley-desc">Goles predichos al sustituir n en la fórmula. Es el valor teórico del modelo para cada temporada.</div>
+        </div>
+      </div>
+      <div class="ley-item v3">
+        <div class="ley-icon">🏟️</div>
+        <div>
+          <div class="ley-name">G_r — Goles Reales Registrados</div>
+          <div class="ley-formula">Dato experimental observado</div>
+          <div class="ley-desc">Goles anotados realmente por el jugador. Dato de observación directa. Sirve como referencia para cuantificar el error.</div>
+        </div>
+      </div>
+      <div class="ley-item v1">
+        <div class="ley-icon">📏</div>
+        <div>
+          <div class="ley-name">Error Absoluto — E_a</div>
+          <div class="ley-formula">E_a = |G_r − G_ap|</div>
+          <div class="ley-desc">Diferencia directa entre dato real y predicción. Siempre positivo. Expresado en goles.</div>
+        </div>
+      </div>
+      <div class="ley-item v2">
+        <div class="ley-icon">➗</div>
+        <div>
+          <div class="ley-name">Error Relativo — E_r</div>
+          <div class="ley-formula">E_r = E_a / |G_r|</div>
+          <div class="ley-desc">Error normalizado respecto al valor real. Adimensional. Permite comparar temporadas con diferente escala de goles.</div>
+        </div>
+      </div>
+      <div class="ley-item v2">
+        <div class="ley-icon">💯</div>
+        <div>
+          <div class="ley-name">Error Porcentual — E_r%</div>
+          <div class="ley-formula">E_r% = E_r × 100</div>
+          <div class="ley-desc">Criterio principal. Se compara con ε_d = 5% para determinar si el modelo predice con precisión aceptable.</div>
+        </div>
+      </div>
+      <div class="ley-item v4">
+        <div class="ley-icon">🎯</div>
+        <div>
+          <div class="ley-name">Error Deseado — ε_d</div>
+          <div class="ley-formula">ε_d = 5% (umbral fijo)</div>
+          <div class="ley-desc">Tolerancia máxima aceptable. Si E_r% supera este valor, el modelo necesita ajuste para esa temporada.</div>
+        </div>
+      </div>
+      <div class="ley-item v2">
+        <div class="ley-icon">🏆</div>
+        <div>
+          <div class="ley-name">Estado — ¿Cumple?</div>
+          <div class="ley-formula">¿E_r% ≤ ε_d?  →  SÍ / NO</div>
+          <div class="ley-desc">✅ CUMPLE: modelo preciso para esa temporada. ❌ NO CUMPLE: error supera el umbral, predicción no confiable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 03 — TABLA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Tabla unificada completa — 15 Temporadas</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="tabla-wrap">
+      <div class="tabla-header">
+        <h2>📊 Cálculo Completo de Errores Numéricos</h2>
+        <span>Modelo: G(n) = (3n² + 5n) / (n + 2)  |  ε_d = 5%</span>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-tip="Número de temporada deportiva">Temporada (n)</th>
+              <th data-tip="G(n) = (3n²+5n)/(n+2) — Valor predicho">G_ap — Modelo</th>
+              <th data-tip="Goles reales registrados por el jugador">G_r — Experimental</th>
+              <th data-tip="E_a = |G_r − G_ap|">Error Absoluto E_a</th>
+              <th data-tip="E_r = E_a / |G_r|">Error Relativo E_r</th>
+              <th data-tip="E_r% = E_r × 100">Error Porcentual E_r%</th>
+              <th data-tip="Umbral máximo aceptable = 5%">ε_d (%)</th>
+              <th data-tip="¿E_r% ≤ ε_d?">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 04 — RESUMEN ESTADÍSTICO
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Resumen Estadístico de Errores</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="resumen-grid" id="resumen-grid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 05 — GRÁFICA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Visualización del Error Porcentual por Temporada</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Error Porcentual E_r% vs Umbral ε_d = 5%</div>
+      <div class="chart-sub">
+        Cada barra representa el E_r% de esa temporada.
+        🟢 Verde = cumple ε_d ≤ 5%  ·  🔴 Rojo = no cumple.
+      </div>
+      <div class="chart-body" id="chart-bars"></div>
+      <div class="chart-legend">
+        <span><div class="leg-dot" style="background:#00C16A"></div>Cumple ε_d ≤ 5%</span>
+        <span><div class="leg-dot" style="background:#FF4C6A"></div>No cumple</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 06 — INTERPRETACIÓN
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Interpretación de Resultados</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="interp-grid">
+      <div class="icard ic-bad">
+        <div class="icard-icon">⚠️</div>
+        <h3>Temporadas 1, 2 y 3 — No Cumplen (E_r% &gt; 5%)</h3>
+        <p>
+          El modelo presenta errores del <strong style="color:#FF4C6A">11.00%</strong>,
+          <strong style="color:#FF4C6A">8.33%</strong> y <strong style="color:#FF4C6A">5.00%</strong>
+          en las primeras tres temporadas. Esto es normal al inicio de la carrera del jugador:
+          los valores reales son pequeños y cualquier diferencia mínima produce un error
+          porcentual alto. El error alto en n=1 a n=3
+          <strong style="color:#E8EEFF">no invalida el modelo</strong>; indica que necesita
+          más historial para estabilizarse.
+        </p>
+      </div>
+      <div class="icard ic-good">
+        <div class="icard-icon">✅</div>
+        <h3>Temporadas 4 a 15 — Cumplen (E_r% ≤ 5%)</h3>
+        <p>
+          A partir de la temporada 4, <strong style="color:#00C16A">todos los errores
+          porcentuales</strong> se encuentran por debajo del umbral del 5%. Los valores
+          más bajos se registran en n=9 (0.68%) y n=14 (0.61%), confirmando que G(n)
+          describe con gran precisión el crecimiento goleador del jugador a lo largo
+          de su carrera deportiva.
+        </p>
+      </div>
+      <div class="icard ic-info">
+        <div class="icard-icon">📈</div>
+        <h3>Tendencia del Error Absoluto</h3>
+        <p>
+          El Error Absoluto (E_a) oscila entre <strong style="color:#3B9EFF">0.00 y
+          0.50 goles</strong> en las temporadas 3-15. Esta pequeña variación es propia
+          de cualquier medición experimental. En contexto deportivo, una diferencia
+          de medio gol por temporada es una precisión excelente para un modelo
+          polinomial de esta simplicidad matemática.
+        </p>
+      </div>
+      <div class="icard ic-gold">
+        <div class="icard-icon">🏆</div>
+        <h3>Recomendación Final</h3>
+        <p>
+          Se recomienda aplicar el modelo a partir de la <strong style="color:#FF9F43">
+          temporada 4</strong> en adelante. Para mejorar la precisión en n=1 a n=3,
+          se podría ajustar los coeficientes del numerador mediante regresión polinomial
+          con datos históricos adicionales. El umbral del 5% es adecuado para modelos
+          de rendimiento deportivo a largo plazo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       CONCLUSIÓN FINAL
+       ══════════════════════════════════════════ -->
+  <div class="conclusion">
+    <h2>✔ CONCLUSIÓN FINAL</h2>
+    <div class="pct" id="pct-display">—</div>
+    <p>
+      de las temporadas cumplen con el error deseado ε_d = 5%. El modelo
+      <strong style="color:#00C16A">G(n) = (3n² + 5n) / (n + 2)</strong> es
+      <strong style="color:#00C16A">muy confiable</strong> para predecir el rendimiento
+      goleador a partir de la temporada 4. Solo las tres primeras temporadas presentan
+      error mayor al umbral establecido, lo cual es normal en el arranque de cualquier
+      modelo predictivo de carrera deportiva.
+    </p>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- Script principal -->
+<script src="js/app.js"></script>
+</body>
+</html>
